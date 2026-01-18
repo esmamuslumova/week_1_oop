@@ -1,0 +1,22 @@
+class product:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+
+    def buy(self, amount):
+        if amount > self.quantity:
+            return "Məhsul bitdi"
+        self.quantity -= amount
+        return f"{self.name}dan {amount} ədəd alındı."
+    def restock(self, amount):
+        self.quantity += amount
+        return f"{self.name} {amount} ədəd restocked olundu. Yeni quantity {self.quantity} dir."
+    def get_total_value(self):
+        total_value = self.price * self.quantity
+        return f"{self.name}'s ümumi xərci {total_value} və stock-da {self.quantity} ədəd qalıb."
+    
+product1 = product("Laptop", 1000, 5)
+print(product1.buy(3))
+print(product1.restock(10))
+print(product1.get_total_value())

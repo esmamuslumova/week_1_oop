@@ -1,0 +1,26 @@
+class Phone:
+    def __init__(self, brand, model, battery_level):
+        self.brand = brand
+        self.model = model
+        self.battery_level = battery_level
+    def use_phone(self, hours):
+        battery_drain = hours * 10 
+        if battery_drain > self.battery_level:
+            return "Not enough battery to use the phone for that long."
+        self.battery_level -= battery_drain
+        return f"Used the phone for {hours} hours. Remaining battery: {self.battery_level}%."
+    def charge_phone(self, amount):
+        if amount < 0:
+            return "Charge amount must be positive."
+        self.battery_level += amount
+        if self.battery_level > 100:
+            self.battery_level = 100
+        return f"Phone charged. Current battery level: {self.battery_level}%."
+    def show_battery(self):
+        return f"Current battery level: {self.battery_level}%."
+
+
+phone1 = Phone("Apple", "iPhone 17", 50)
+print(phone1.use_phone(3))
+print(phone1.charge_phone(30))  
+print(phone1.show_battery())

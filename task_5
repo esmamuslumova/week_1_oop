@@ -1,0 +1,18 @@
+class BankAccaunt():
+    def __init__(self, username, balance):
+        self.username = username
+        self.balance = balance
+    def deposit(self, amount):
+        self.balance += amount
+        return f"{amount}$ deposit olundu. Yeni balance {self.balance}$ dır."
+    def withdraw(self, amount):
+        if amount > self.balance:
+            return "Hesabda kifayət qədər vəsait yoxdur."
+        self.balance -= amount
+        return f"{amount}$ withdraw olundu. Yeni balance {self.balance}$ dır."
+    def show_balance(self):
+        return f"{self.username} hesabının balansı: {self.balance}$"
+bank_account1 = BankAccaunt("Esma", 5000)
+print(bank_account1.deposit(1500))
+print(bank_account1.withdraw(2000))
+print(bank_account1.show_balance())
